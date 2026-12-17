@@ -237,9 +237,17 @@ class ProductProduct(models.Model):
 
     @api.model
     def _load_pos_data_fields(self, config):
+        """default_code (the SKU) has to reach the frontend too: the Orderline
+        patch in overrides/pos_order_line.js prints it in brackets before the
+        product name on the printed receipt. Added defensively (same guard as
+        darakjian_facet_values below) in case the native list ever drops it -
+        getFullProductName() reading product_id.default_code off of undefined
+        is exactly the same crash class already fixed once, in
+        yaguven_darakjian_pos_settle_fix, for a different field."""
         flds = super()._load_pos_data_fields(config)
-        if "darakjian_facet_values" not in flds:
-            flds = list(flds) + ["darakjian_facet_values"]
+        for field in ("darakjian_facet_values", "default_code"):
+            if field not in flds:
+                flds = list(flds) + [field]
         return flds
 
 
