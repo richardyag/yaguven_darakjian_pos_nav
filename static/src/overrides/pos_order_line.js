@@ -36,19 +36,10 @@ patch(PosOrderline.prototype, {
         }
         return lines;
     },
-
-    // Gabriel/Armen: the SKU (Internal Reference) in brackets before the product
-    // name on the printed receipt. getFullProductName() is the one getter the
-    // native Orderline component already uses for the receipt, the cart, and the
-    // kitchen/order-change payloads (see getOrderlineData() and the preparation
-    // change builder) - patching it here reaches the receipt without a new
-    // template or xpath, same reasoning as packLotLines above. product_id here
-    // is a product.product record, and default_code is the SKU field on it -
-    // loaded explicitly in models/pos_session.py (ProductProduct._load_pos_data_fields)
-    // so it is never undefined on the frontend.
-    getFullProductName() {
-        const name = super.getFullProductName();
-        const sku = this.product_id.default_code;
-        return sku ? `[${sku}] ${name}` : name;
-    },
 });
+
+// NOTE for the SKU-on-receipt feature: it does NOT belong here. The first
+// attempt patched PosOrderline.prototype.getFullProductName(), which turned out
+// to be the wrong hook - neither the cart ("display" mode) nor the printed
+// receipt ("receipt" mode) actually call it. See
+// overrides/orderline_component.js for where the fix actually lives, and why.

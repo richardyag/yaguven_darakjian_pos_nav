@@ -20,6 +20,11 @@
             </t>
         </xpath>
 
+        <!-- "[SKU] " before the product name itself, same td as above. -->
+        <xpath expr="//td[@name='account_invoice_line_name']/span[@t-field='line.name']" position="before">
+            <t t-esc="line._darakjian_sku_prefix()"/>
+        </xpath>
+
         <xpath expr="//p[@name='payment_communication']/.." position="attributes">
             <attribute name="class" add="d-none" separator=" "/>
         </xpath>

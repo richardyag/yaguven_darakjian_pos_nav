@@ -35,3 +35,16 @@ class AccountMoveLine(models.Model):
             if lot and lot.weight_grams:
                 result.append("Weight %.2f g" % lot.weight_grams)
         return result
+
+    def _darakjian_sku_prefix(self):
+        """"[SKU] " before the product name on the printed invoice (see
+        views/account_move_report.xml) -- the invoice is a separate document from
+        the POS cart/receipt (see overrides/pos_order_line.js getFullProductName)
+        and does not go through it, same split already noted above for the
+        weight-on-serial fix. product_id here is account.move.line's own field
+        (product.product), read directly server-side at PDF-render time -- no
+        POS data-loading pipeline involved, so none of the frontend concerns
+        from the other patch apply here."""
+        self.ensure_one()
+        sku = self.product_id.default_code
+        return f"[{sku}] " if sku else ""
