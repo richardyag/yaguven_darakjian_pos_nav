@@ -18,7 +18,7 @@ exception is weight_grams on stock.lot, which is owned and defined by
 yaguven_darakjian_etiquetas (hence the added dependency below); this module only reads
 it, to print it next to the serial on the cart and the receipt.
 """,
-    "version": "19.0.1.15.0",
+    "version": "19.0.1.16.0",
     "category": "Point of Sale",
     "author": "Yagüven C.G.",
     "website": "https://github.com/Darakjian/yaguven_darakjian_pos_nav",
@@ -47,6 +47,7 @@ it, to print it next to the serial on the cart and the receipt.
             "yaguven_darakjian_pos_nav/static/src/overrides/payment_screen.js",
             "yaguven_darakjian_pos_nav/static/src/overrides/pos_order.js",
             "yaguven_darakjian_pos_nav/static/src/overrides/pos_order_line.js",
+            "yaguven_darakjian_pos_nav/static/src/overrides/orderline_component.js",
             "yaguven_darakjian_pos_nav/static/src/overrides/product_screen.xml",
             "yaguven_darakjian_pos_nav/static/src/overrides/product_card.js",
             "yaguven_darakjian_pos_nav/static/src/overrides/product_card.xml",
