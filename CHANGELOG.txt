@@ -1,0 +1,45 @@
+Darakjian — POS Navigation
+Changelog of PRODUCTION releases.
+
+The version number in __manifest__.py only tracks production releases, not every
+intermediate commit made while testing — that count lives in git history and in this
+file, not in the number shown in Apps. Test can climb its own version freely; a
+production release always gets its own clean number, with the real detail recorded
+here (decided 2026-12-20, after this same release jumped test's internal count,
+19.0.1.16.0, straight into production).
+
+================================================================================
+19.0.1.1.0 — 2026-12-20
+================================================================================
+Jump from the previous production release (19.0.1.13.2) to everything that had
+accumulated in test since, bundled into one production release. Fast-forward only,
+nothing lost or overwritten on either side (verified: 19.0.1.13.2's commit is an
+ancestor of this one).
+
+New since 19.0.1.13.2:
+
+* POS receipt / cart now shows the product's Internal Reference (SKU) in brackets
+  before the name, e.g. "[SHCR.00085941] Engagement Ring" — the reason for this
+  release. Two bugs found and fixed along the way: the wrong JS hook was patched at
+  first (PosOrderline.getFullProductName, which the receipt never actually calls),
+  and the corrected file was never added to the manifest's asset list, so it was
+  silently never bundled.
+* Full-catalog text search in the POS toolbar, bypassing the per-category product
+  cap — replaces an earlier, broken attempt (wrong category-clear sentinel, miscounted
+  results) with the native loadNewProducts/loadProductFromDBDomain plumbing.
+* Case/Serial picker on checkout: choosing which physical case or serial-tracked
+  unit is being sold, scoped to the clicked product, stock-aware (available = on-hand
+  minus already reserved minus what's already in the current ticket).
+* On-hand stock badge on the product card; zero-stock products stay findable by text
+  search but hidden from browsing.
+* Invoice: defaults to on for new POS sales: each line's serials stack vertically
+  instead of being comma-joined on one line, and the invoice is attributed to the PIN
+  cashier's user, not the session login.
+* Piece weight (grams) printed next to the serial, on the cart, the receipt, and the
+  invoice's serial box (reads stock.lot.weight_grams, owned by
+  yaguven_darakjian_etiquetas).
+
+Already present in 19.0.1.13.2, kept: the facet bar, the vertical category tree
+mirroring the full inventory hierarchy, the category breadcrumb, the "Noche & Oro"
+category panel styling, the refund auto-negate fix, the POS-freeze-on-startup fix
+(background loader rewrite + image lazy-loading), and the English translation pass.
